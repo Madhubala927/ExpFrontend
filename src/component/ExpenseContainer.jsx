@@ -15,7 +15,7 @@ function ExpenseContainer(){
 
   async function addExpense(title,amount){
         try{
-        const newExpense= await fetch ("http://localhost:5050/post",{
+        const newExpense= await fetch ("https://expensetracker-bhju.onrender.com/post",{
         method:"post",
         headers:{"Content-Type":"application/json"},
         body:JSON.stringify({title,amount})
@@ -32,7 +32,7 @@ function ExpenseContainer(){
 
 async function getExpenses() {
     try{
-        const response=await fetch("http://localhost:5050/get")
+        const response=await fetch("https://expensetracker-bhju.onrender.com/get")
         const data=await response.json()
         setExpense(data.expenses)
      
@@ -50,7 +50,7 @@ useEffect(()=>{
 
 
    async function deleteExpense(id) {
-    await fetch(`http://localhost:5050/delete/${id}`,{
+    await fetch(`https://expensetracker-bhju.onrender.com/delete/${id}`,{
     method:"DELETE"
     })
      getExpenses();
